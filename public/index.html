@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD de Personas - MySQL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Laboratorio guiado · Nivel 2</p>
+        <h1>CRUD de personas con MySQL</h1>
+        <p class="hero-text">
+          Registra, consulta, actualiza y elimina personas desde una interfaz web 
+          conectada a una API REST desarrollada con Node.js y Express.
+        </p>
+      </div>
+      <div class="status-card">
+        <div class="status-dot"></div>
+        <div>
+          <label>Estado del servicio</label>
+          <p id="statusText">Verificando conexión...</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="section-label">Formulario</p>
+            <h2 id="formTitle">Registrar persona</h2>
+          </div>
+          <button type="button" id="cancelEditButton" class="ghost-button" hidden>Cancelar edición</button>
+        </div>
+
+        <form id="personaForm" class="form-grid">
+          <div>
+            <label for="cedula">Cédula</label>
+            <input type="text" id="cedula" name="cedula" placeholder="Ingrese su numero de cedula" required>
+          </div>
+          <div>
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" placeholder="Ingrese sus dos apellidos" required>
+          </div>
+          <div>
+            <label for="nombres">Nombres</label>
+            <input type="text" id="nombres" name="nombres" placeholder="Ingrese sus dos nombres" required>
+          </div>
+          <div>
+            <label for="fechaNacimiento">Fecha de nacimiento</label>
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+          </div>
+          <div class="full-row">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Comunidad-sector-calle" required>
+          </div>
+          <div class="full-row">
+            <label for="ciudad">Ciudad</label>
+            <input type="text" id="ciudad" name="ciudad" placeholder="Ingrese la ciudad a la que pertence" required>
+          </div>
+          <div class="full-row">
+            <button type="submit" id="submitButton" class="primary-button" style="width: 100%;">Guardar persona</button>
+          </div>
+        </form>
+        <p id="messageBox" class="message"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="section-label">Registros</p>
+            <h2>Personas almacenadas</h2>
+          </div>
+          <div class="filter-group">
+            <input type="text" id="cityFilter" placeholder="Filtrar por ciudad...">
+            <button type="button" id="filterButton" class="secondary-button">Filtrar</button>
+            <button type="button" id="clearFilterButton" class="ghost-button">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Cédula</th>
+                <th>Apellidos y nombres</th>
+                <th>Fecha nac.</th>
+                <th>Ciudad</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="personasTableBody">
+              <tr>
+                <td colspan="5" class="empty-state">Cargando personas...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
